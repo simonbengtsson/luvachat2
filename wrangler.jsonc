@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "luvachat2",
+	"workers_dev": true,
+	"preview_urls": false,
+	"compatibility_date": "2026-03-17",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"main": "src/server.tsx",
+	"r2_buckets": [
+		{
+			"binding": "MAIN_BUCKET",
+			"bucket_name": "luvachat2","preview_bucket_name": "luvachat2",
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SyncObject",
+				"class_name": "SyncObject",
+			},
+		],
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"SyncObject"
+			],
+		},
+	],
+	"observability": {
+		"enabled": true,
+	},
+}
